@@ -35,6 +35,20 @@ const values = [
     answer: "Todo lo que somos y hacemos es para Él.",
   },
 ];
+// Videos de testimonios de egresados con su portada (las portadas están en public/assets).
+const testimonialVideos = [
+  {
+    id: "EYmjoSL8i20",
+    title: "Testimonios: La escuela del Espíritu",
+    cover: "/assets/portada-testimonios-many-arlex.webp",
+  },
+  {
+    id: "HQrxiKiogko",
+    title: "Testimonios parte 2: Presencial o virtual",
+    cover: "/assets/portada-testimonios-benny.webp",
+  },
+];
+
 function AboutUs() {
   const [expanded, setExpanded] = useState<string | false>(false);
   const isDesktop = useIsDesktop();
@@ -410,43 +424,26 @@ function AboutUs() {
           Conoce egresados que dijeron “sí” al llamado, fueron transformados y hoy están haciendo historia.
         </Typography>
         <Box
-          display={isDesktop ? "flex" : "unset"}
-          justifyContent={isDesktop ? "space-between" : "unset"}
-          alignContent={isDesktop ? "strech" : "unset"}
-          gap={10}
+          display="flex"
+          flexDirection={isDesktop ? "row" : "column"}
+          justifyContent="space-between"
+          gap={isDesktop ? 10 : 0}
         >
-          <Box
-            sx={{
-              mt: 5,
-              width: "100%",
-              height: "520px",
-              overflow: "hidden",
-              borderRadius: "28px 0px 28px 0px",
-            }}
-          >
-            <LiteYouTubeEmbed
-              id="pU0ZWR-jvrg"
-              title="testimonios"
-              noCookie
-              style={{
-                width: "100%",
-                height: "100%",
-              }}
-            />
-          </Box>
-          {isDesktop && (
+          {testimonialVideos.map((video) => (
             <Box
+              key={video.id}
               sx={{
                 mt: 5,
                 width: "100%",
-                height: "520px",
+                aspectRatio: "16 / 9",
                 overflow: "hidden",
                 borderRadius: "28px 0px 28px 0px",
               }}
             >
               <LiteYouTubeEmbed
-                id="pU0ZWR-jvrg"
-                title="testimonios"
+                id={video.id}
+                title={video.title}
+                thumbnail={video.cover}
                 noCookie
                 style={{
                   width: "100%",
@@ -454,7 +451,7 @@ function AboutUs() {
                 }}
               />
             </Box>
-          )}
+          ))}
         </Box>
       </Container>
       <Box

@@ -126,7 +126,7 @@ function Home() {
               <Button
                 className="custom-buttom"
                 component="a"
-                href="https://youtu.be/lk31mWRz__Y"
+                href="https://youtu.be/q3utq4wdr7I"
                 target="_blank"
                 rel="noopener noreferrer"
                 sx={{
@@ -173,7 +173,7 @@ function Home() {
                 <iframe
                   width="100%"
                   height="100%"
-                  src="https://www.youtube.com/embed/lk31mWRz__Y?autoplay=1&mute=0&rel=0"
+                  src="https://www.youtube.com/embed/q3utq4wdr7I?autoplay=1&mute=0&rel=0"
                   title="video home"
                   frameBorder="0"
                   allow="autoplay; encrypted-media"
@@ -189,8 +189,8 @@ function Home() {
                 sx={{
                   position: "absolute",
                   inset: 0,
-                  backgroundImage: "url(/assets/captura.webp)",
-                  backgroundSize: "cover",
+                  backgroundImage: "url(/assets/captura.jpeg)",
+                  backgroundSize: "contain",
                   backgroundPosition: "center",
                   cursor: "pointer",
                   display: "flex",
@@ -226,7 +226,7 @@ function Home() {
           <Button
             className="custom-buttom"
             component="a"
-            href="https://youtu.be/lk31mWRz__Y"
+            href="https://youtu.be/q3utq4wdr7I"
             target="_blank"
             rel="noopener noreferrer"
             sx={{
